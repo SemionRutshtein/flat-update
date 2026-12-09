@@ -1,0 +1,1516 @@
+{
+ "units": "cm",
+ "north": "up (-y)",
+ "rooms": {
+  "living": {
+   "name": "Living + kitchen",
+   "c": [
+    540,
+    400
+   ],
+   "label": [
+    470,
+    330
+   ],
+   "poly": [
+    [
+     315,
+     0
+    ],
+    [
+     661,
+     0
+    ],
+    [
+     661,
+     440
+    ],
+    [
+     766,
+     440
+    ],
+    [
+     766,
+     800
+    ],
+    [
+     315,
+     800
+    ]
+   ],
+   "floor": "#b9b6ae"
+  },
+  "cabinet": {
+   "name": "Study",
+   "c": [
+    150,
+    290
+   ],
+   "label": [
+    150,
+    225
+   ],
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     138,
+     0
+    ],
+    [
+     138,
+     187
+    ],
+    [
+     300,
+     187
+    ],
+    [
+     300,
+     394
+    ],
+    [
+     0,
+     394
+    ]
+   ],
+   "floor": "#b9b6ae"
+  },
+  "corridor": {
+   "name": "Passage",
+   "c": [
+    226,
+    92
+   ],
+   "label": [
+    226,
+    30
+   ],
+   "poly": [
+    [
+     153,
+     0
+    ],
+    [
+     300,
+     0
+    ],
+    [
+     300,
+     184
+    ],
+    [
+     153,
+     184
+    ]
+   ],
+   "floor": "#b0ada5"
+  },
+  "bigbalc": {
+   "name": "Big balcony",
+   "c": [
+    488,
+    -78
+   ],
+   "label": [
+    488,
+    -110
+   ],
+   "poly": [
+    [
+     315,
+     -140
+    ],
+    [
+     661,
+     -140
+    ],
+    [
+     661,
+     -12
+    ],
+    [
+     315,
+     -12
+    ]
+   ],
+   "floor": "#8a6248"
+  },
+  "smallbalc": {
+   "name": "Small balcony",
+   "c": [
+    -65,
+    260
+   ],
+   "label": [
+    -65,
+    330
+   ],
+   "vertical": true,
+   "poly": [
+    [
+     -118,
+     0
+    ],
+    [
+     -12,
+     0
+    ],
+    [
+     -12,
+     523
+    ],
+    [
+     -118,
+     523
+    ]
+   ],
+   "floor": "#8f988a"
+  },
+  "bath": {
+   "name": "Bathroom",
+   "c": [
+    105,
+    506
+   ],
+   "label": [
+    105,
+    470
+   ],
+   "poly": [
+    [
+     0,
+     406
+    ],
+    [
+     209,
+     406
+    ],
+    [
+     209,
+     607
+    ],
+    [
+     0,
+     607
+    ]
+   ],
+   "floor": "#9fa4a3"
+  },
+  "hall": {
+   "name": "",
+   "c": [
+    260,
+    510
+   ],
+   "poly": [
+    [
+     221,
+     406
+    ],
+    [
+     300,
+     406
+    ],
+    [
+     300,
+     607
+    ],
+    [
+     221,
+     607
+    ]
+   ],
+   "floor": "#b0ada5"
+  },
+  "bedroom": {
+   "name": "Bedroom",
+   "c": [
+    150,
+    718
+   ],
+   "label": [
+    110,
+    640
+   ],
+   "poly": [
+    [
+     0,
+     619
+    ],
+    [
+     299,
+     619
+    ],
+    [
+     299,
+     817
+    ],
+    [
+     0,
+     817
+    ]
+   ],
+   "floor": "#b9b6ae"
+  },
+  "child": {
+   "name": "Kid's room: not touched",
+   "c": [
+    100,
+    -172
+   ],
+   "label": [
+    140,
+    -118
+   ],
+   "closed": true,
+   "poly": [
+    [
+     -85,
+     -316
+    ],
+    [
+     284,
+     -316
+    ],
+    [
+     284,
+     -28
+    ],
+    [
+     -85,
+     -28
+    ]
+   ],
+   "floor": "#c9c6cf"
+  },
+  "tech": {
+   "name": "Service balcony: boiler",
+   "c": [
+    305,
+    904
+   ],
+   "label": [
+    320,
+    930
+   ],
+   "closed": true,
+   "poly": [
+    [
+     140,
+     829
+    ],
+    [
+     470,
+     829
+    ],
+    [
+     470,
+     979
+    ],
+    [
+     140,
+     979
+    ]
+   ],
+   "floor": "#a9aaa4"
+  }
+ },
+ "walls": [
+  {
+   "o": "h",
+   "f": -330,
+   "a": -113,
+   "b": 312,
+   "th": 28,
+   "r": [
+    "child"
+   ]
+  },
+  {
+   "o": "v",
+   "f": -99,
+   "a": -344,
+   "b": 0,
+   "th": 28,
+   "r": [
+    "child",
+    "smallbalc"
+   ]
+  },
+  {
+   "o": "v",
+   "f": 298,
+   "a": -344,
+   "b": -14,
+   "th": 28,
+   "r": [
+    "child",
+    "bigbalc"
+   ]
+  },
+  {
+   "o": "h",
+   "f": -14,
+   "a": -124,
+   "b": 312,
+   "th": 28,
+   "r": [
+    "child",
+    "cabinet",
+    "corridor",
+    "smallbalc"
+   ],
+   "op": [
+    {
+     "a": 205,
+     "b": 285,
+     "t": "door",
+     "hinge": "a",
+     "side": -1
+    }
+   ]
+  },
+  {
+   "o": "v",
+   "f": -6,
+   "a": 0,
+   "b": 400,
+   "r": [
+    "cabinet",
+    "smallbalc"
+   ],
+   "op": [
+    {
+     "a": 258,
+     "b": 378,
+     "t": "glass",
+     "hinge": "b",
+     "side": 1,
+     "leaf": 120
+    }
+   ]
+  },
+  {
+   "o": "h",
+   "f": 173.5,
+   "a": -6,
+   "b": 23,
+   "th": 27,
+   "r": [
+    "cabinet"
+   ]
+  },
+  {
+   "o": "v",
+   "f": 145.5,
+   "a": 0,
+   "b": 184,
+   "th": 15,
+   "r": [
+    "cabinet",
+    "corridor"
+   ]
+  },
+  {
+   "o": "h",
+   "f": 190.5,
+   "a": 138,
+   "b": 307,
+   "th": 13,
+   "r": [
+    "cabinet",
+    "corridor"
+   ],
+   "op": [
+    {
+     "a": 160,
+     "b": 240,
+     "t": "door",
+     "hinge": "a",
+     "side": 1
+    }
+   ]
+  },
+  {
+   "o": "h",
+   "f": 400,
+   "a": -12,
+   "b": 307,
+   "r": [
+    "cabinet",
+    "bath",
+    "hall"
+   ]
+  },
+  {
+   "o": "v",
+   "f": 307.5,
+   "a": 0,
+   "b": 829,
+   "th": 15,
+   "r": [
+    "cabinet",
+    "corridor",
+    "living",
+    "hall",
+    "bedroom"
+   ],
+   "op": [
+    {
+     "a": 20,
+     "b": 160,
+     "t": "pass"
+    },
+    {
+     "a": 406,
+     "b": 480,
+     "t": "pass"
+    }
+   ]
+  },
+  {
+   "o": "h",
+   "f": -6,
+   "a": 301,
+   "b": 673,
+   "r": [
+    "living",
+    "bigbalc"
+   ],
+   "op": [
+    {
+     "a": 320,
+     "b": 656,
+     "t": "glass",
+     "slide": true
+    }
+   ]
+  },
+  {
+   "o": "v",
+   "f": 667,
+   "a": -12,
+   "b": 446,
+   "r": [
+    "living",
+    "bigbalc"
+   ]
+  },
+  {
+   "o": "h",
+   "f": 446,
+   "a": 661,
+   "b": 778,
+   "r": [
+    "living"
+   ]
+  },
+  {
+   "o": "v",
+   "f": 772,
+   "a": 440,
+   "b": 812,
+   "r": [
+    "living"
+   ],
+   "op": [
+    {
+     "a": 455,
+     "b": 545,
+     "t": "door",
+     "hinge": "a",
+     "side": -1,
+     "dark": true
+    }
+   ]
+  },
+  {
+   "o": "h",
+   "f": 806,
+   "a": 301,
+   "b": 778,
+   "r": [
+    "living",
+    "tech"
+   ],
+   "op": [
+    {
+     "a": 330,
+     "b": 490,
+     "t": "win",
+     "sill": 95
+    }
+   ]
+  },
+  {
+   "o": "v",
+   "f": 215,
+   "a": 400,
+   "b": 613,
+   "r": [
+    "bath",
+    "hall"
+   ],
+   "op": [
+    {
+     "a": 430,
+     "b": 500,
+     "t": "door",
+     "hinge": "a",
+     "side": -1
+    }
+   ]
+  },
+  {
+   "o": "h",
+   "f": 613,
+   "a": -12,
+   "b": 307,
+   "r": [
+    "bath",
+    "hall",
+    "bedroom"
+   ],
+   "op": [
+    {
+     "a": 224,
+     "b": 296,
+     "t": "door",
+     "hinge": "b",
+     "side": 1
+    }
+   ]
+  },
+  {
+   "o": "v",
+   "f": -6,
+   "a": 400,
+   "b": 829,
+   "r": [
+    "bath",
+    "bedroom",
+    "smallbalc"
+   ],
+   "op": [
+    {
+     "a": 450,
+     "b": 510,
+     "t": "win",
+     "sill": 130
+    }
+   ]
+  },
+  {
+   "o": "h",
+   "f": 823,
+   "a": -12,
+   "b": 313,
+   "r": [
+    "bedroom",
+    "tech"
+   ],
+   "op": [
+    {
+     "a": 25,
+     "b": 140,
+     "t": "win",
+     "sill": 90
+    }
+   ]
+  },
+  {
+   "o": "v",
+   "f": -124,
+   "a": -6,
+   "b": 529,
+   "r": [
+    "smallbalc"
+   ],
+   "low": 105
+  },
+  {
+   "o": "h",
+   "f": 529,
+   "a": -124,
+   "b": -6,
+   "r": [
+    "smallbalc"
+   ],
+   "low": 105
+  },
+  {
+   "o": "h",
+   "f": -146,
+   "a": 301,
+   "b": 673,
+   "r": [
+    "bigbalc"
+   ],
+   "low": 105
+  },
+  {
+   "o": "v",
+   "f": 667,
+   "a": -146,
+   "b": -12,
+   "r": [
+    "bigbalc"
+   ],
+   "low": 105
+  },
+  {
+   "o": "h",
+   "f": 985,
+   "a": 134,
+   "b": 476,
+   "r": [
+    "tech"
+   ],
+   "low": 105
+  },
+  {
+   "o": "v",
+   "f": 134,
+   "a": 829,
+   "b": 991,
+   "r": [
+    "tech"
+   ],
+   "low": 105
+  },
+  {
+   "o": "v",
+   "f": 476,
+   "a": 812,
+   "b": 991,
+   "r": [
+    "tech"
+   ],
+   "low": 105
+  }
+ ],
+ "items": [
+  {
+   "id": "counter",
+   "name": "Kitchen: hob and sink",
+   "kind": "counter",
+   "room": "living",
+   "x": 603,
+   "y": 770,
+   "w": 305,
+   "d": 60,
+   "h": 90,
+   "rot": 180,
+   "fixed": 1
+  },
+  {
+   "id": "counter2",
+   "name": "Kitchen corner",
+   "kind": "counter",
+   "room": "living",
+   "x": 734,
+   "y": 720,
+   "w": 40,
+   "d": 60,
+   "h": 90,
+   "rot": 90,
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "oven",
+   "name": "Oven tower",
+   "kind": "tower",
+   "room": "living",
+   "x": 734,
+   "y": 669,
+   "w": 62,
+   "d": 60,
+   "h": 205,
+   "rot": 90,
+   "fixed": 1
+  },
+  {
+   "id": "fridge",
+   "name": "Fridge",
+   "kind": "fridge",
+   "room": "living",
+   "x": 732,
+   "y": 605,
+   "w": 62,
+   "d": 64,
+   "h": 185,
+   "rot": 90,
+   "fixed": 1
+  },
+  {
+   "id": "island",
+   "name": "Island",
+   "kind": "island",
+   "room": "living",
+   "x": 532,
+   "y": 600,
+   "w": 150,
+   "d": 80,
+   "h": 92,
+   "rot": 180,
+   "fixed": 1
+  },
+  {
+   "id": "st1",
+   "name": "Bar stool",
+   "kind": "stool",
+   "room": "living",
+   "x": 464,
+   "y": 538,
+   "w": 42,
+   "d": 42,
+   "h": 98,
+   "rot": 0,
+   "soft": 1,
+   "seats": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "st2",
+   "name": "Bar stool",
+   "kind": "stool",
+   "room": "living",
+   "x": 512,
+   "y": 538,
+   "w": 42,
+   "d": 42,
+   "h": 98,
+   "rot": 0,
+   "soft": 1,
+   "seats": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "st3",
+   "name": "Bar stool",
+   "kind": "stool",
+   "room": "living",
+   "x": 560,
+   "y": 538,
+   "w": 42,
+   "d": 42,
+   "h": 98,
+   "rot": 0,
+   "soft": 1,
+   "seats": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "shoji",
+   "name": "Screen",
+   "kind": "shoji",
+   "room": "living",
+   "x": 381,
+   "y": 790,
+   "w": 100,
+   "d": 5,
+   "h": 180,
+   "rot": 180,
+   "soft": 1
+  },
+  {
+   "id": "sofaL",
+   "name": "Corner sofa",
+   "kind": "sofaL",
+   "room": "living",
+   "x": 579,
+   "y": 225,
+   "w": 240,
+   "d": 160,
+   "h": 78,
+   "rot": 90,
+   "color": "#1f5a45",
+   "seats": 5,
+   "dx": -5
+  },
+  {
+   "id": "tv",
+   "name": "TV",
+   "kind": "tv",
+   "room": "living",
+   "x": 319,
+   "y": 240,
+   "w": 145,
+   "d": 7,
+   "h": 83,
+   "rot": 270,
+   "z": 95,
+   "on": "W",
+   "nolabel": 1
+  },
+  {
+   "id": "tvstand",
+   "name": "TV stand",
+   "kind": "lowunit",
+   "room": "living",
+   "x": 335,
+   "y": 240,
+   "w": 180,
+   "d": 40,
+   "h": 45,
+   "rot": 270,
+   "color": "#26231f"
+  },
+  {
+   "id": "shoes",
+   "name": "Shoe cabinet",
+   "kind": "drawers",
+   "room": "living",
+   "x": 645,
+   "y": 389,
+   "w": 80,
+   "d": 30,
+   "h": 120,
+   "rot": 90,
+   "color": "#4a2b20"
+  },
+  {
+   "id": "tree",
+   "name": "Christmas tree",
+   "kind": "xmas",
+   "room": "living",
+   "x": 624,
+   "y": 48,
+   "w": 70,
+   "d": 70,
+   "h": 165,
+   "rot": 270,
+   "dx": -6
+  },
+  {
+   "id": "pelican",
+   "name": "Pelican",
+   "kind": "poster",
+   "room": "living",
+   "x": 659,
+   "y": 255,
+   "w": 80,
+   "d": 3,
+   "h": 128,
+   "rot": 90,
+   "z": 100,
+   "on": "E",
+   "tex": "pelican",
+   "nolabel": 1
+  },
+  {
+   "id": "acL",
+   "name": "Air conditioner",
+   "kind": "ac",
+   "room": "living",
+   "x": 327,
+   "y": 300,
+   "w": 90,
+   "d": 22,
+   "h": 30,
+   "rot": 270,
+   "z": 208,
+   "on": "W",
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "pl1",
+   "name": "Plants",
+   "kind": "plant",
+   "room": "bigbalc",
+   "x": 351,
+   "y": -38,
+   "w": 50,
+   "d": 50,
+   "h": 170,
+   "rot": 270
+  },
+  {
+   "id": "pl2",
+   "name": "Plant",
+   "kind": "plant",
+   "room": "bigbalc",
+   "x": 346,
+   "y": -100,
+   "w": 34,
+   "d": 34,
+   "h": 80,
+   "rot": 270,
+   "nolabel": 1
+  },
+  {
+   "id": "ac1",
+   "name": "Wicker chair",
+   "kind": "acapulco",
+   "room": "bigbalc",
+   "x": 421,
+   "y": -105,
+   "w": 72,
+   "d": 72,
+   "h": 85,
+   "rot": 0,
+   "soft": 1,
+   "seats": 1
+  },
+  {
+   "id": "ac2",
+   "name": "Wicker chair",
+   "kind": "acapulco",
+   "room": "bigbalc",
+   "x": 531,
+   "y": -105,
+   "w": 72,
+   "d": 72,
+   "h": 85,
+   "rot": 0,
+   "soft": 1,
+   "seats": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "bst",
+   "name": "Stool",
+   "kind": "pouf",
+   "room": "bigbalc",
+   "x": 476,
+   "y": -112,
+   "w": 38,
+   "d": 38,
+   "h": 42,
+   "rot": 270,
+   "soft": 1,
+   "seats": 1,
+   "color": "#33363a",
+   "nolabel": 1
+  },
+  {
+   "id": "acC",
+   "name": "Air conditioner",
+   "kind": "ac",
+   "room": "cabinet",
+   "x": 11,
+   "y": 318,
+   "w": 80,
+   "d": 20,
+   "h": 28,
+   "rot": 270,
+   "z": 218,
+   "on": "W",
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "poster3",
+   "name": "Poster",
+   "kind": "poster",
+   "room": "cabinet",
+   "x": 2,
+   "y": 222,
+   "w": 50,
+   "d": 3,
+   "h": 75,
+   "rot": 270,
+   "z": 125,
+   "on": "W",
+   "tex": "poster3",
+   "nolabel": 1
+  },
+  {
+   "id": "pull",
+   "name": "Pull-up bar",
+   "kind": "pullup",
+   "room": "smallbalc",
+   "x": -65,
+   "y": 460,
+   "w": 80,
+   "d": 70,
+   "h": 215,
+   "rot": 0
+  },
+  {
+   "id": "bed",
+   "name": "Bed",
+   "kind": "bed",
+   "room": "bedroom",
+   "x": 103,
+   "y": 699,
+   "w": 160,
+   "d": 205,
+   "h": 95,
+   "rot": 270,
+   "color": "#1f2a3a"
+  },
+  {
+   "id": "bedtv",
+   "name": "TV unit",
+   "kind": "lowunit",
+   "room": "bedroom",
+   "x": 279,
+   "y": 755,
+   "w": 110,
+   "d": 40,
+   "h": 42,
+   "rot": 90,
+   "color": "#f1efe9"
+  },
+  {
+   "id": "acB",
+   "name": "Air conditioner",
+   "kind": "ac",
+   "room": "bedroom",
+   "x": 82,
+   "y": 811,
+   "w": 80,
+   "d": 20,
+   "h": 28,
+   "rot": 180,
+   "z": 212,
+   "on": "S",
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "vanity",
+   "name": "Vanity with sink",
+   "kind": "vanity",
+   "room": "bath",
+   "x": 110,
+   "y": 430,
+   "w": 100,
+   "d": 48,
+   "h": 86,
+   "rot": 0,
+   "fixed": 1
+  },
+  {
+   "id": "shower",
+   "name": "Shower",
+   "kind": "shower",
+   "room": "bath",
+   "x": 45,
+   "y": 562,
+   "w": 90,
+   "d": 90,
+   "h": 200,
+   "rot": 0,
+   "fixed": 1,
+   "soft": 1
+  },
+  {
+   "id": "toilet",
+   "name": "Toilet",
+   "kind": "toilet",
+   "room": "bath",
+   "x": 175,
+   "y": 572,
+   "w": 40,
+   "d": 62,
+   "h": 78,
+   "rot": 180,
+   "fixed": 1
+  },
+  {
+   "id": "kwA",
+   "name": "Wardrobe",
+   "kind": "wardrobe",
+   "room": "child",
+   "x": -10,
+   "y": -286,
+   "w": 150,
+   "d": 60,
+   "h": 210,
+   "rot": 0,
+   "color": "#f1efe9",
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "kwB",
+   "name": "Wardrobe",
+   "kind": "wardrobe",
+   "room": "child",
+   "x": 130,
+   "y": -286,
+   "w": 100,
+   "d": 60,
+   "h": 210,
+   "rot": 0,
+   "color": "#f1efe9",
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "kdesk",
+   "name": "Desk",
+   "kind": "desk",
+   "room": "child",
+   "x": 254,
+   "y": -200,
+   "w": 120,
+   "d": 60,
+   "h": 75,
+   "rot": 90,
+   "color": "#f1efe9",
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "kbed",
+   "name": "Bed",
+   "kind": "bed",
+   "room": "child",
+   "x": -25,
+   "y": -140,
+   "w": 120,
+   "d": 200,
+   "h": 60,
+   "rot": 0,
+   "color": "#e98a90",
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "kshelf",
+   "name": "Shelves",
+   "kind": "rack",
+   "room": "child",
+   "x": 125,
+   "y": -45,
+   "w": 120,
+   "d": 30,
+   "h": 190,
+   "rot": 180,
+   "color": "#f1efe9",
+   "frame": "#f1efe9",
+   "tiers": 6,
+   "fixed": 1,
+   "nolabel": 1
+  },
+  {
+   "id": "boiler",
+   "name": "Boiler",
+   "kind": "boiler",
+   "room": "tech",
+   "x": 190,
+   "y": 880,
+   "w": 55,
+   "d": 55,
+   "h": 150,
+   "rot": 0,
+   "fixed": 1
+  },
+  {
+   "id": "desk",
+   "name": "Sit-stand desk 160×70",
+   "kind": "desk",
+   "room": "cabinet",
+   "x": 35,
+   "y": 80,
+   "w": 160,
+   "d": 70,
+   "h": 75,
+   "rot": 270,
+   "color": "#8a5a3c",
+   "legs": "T",
+   "st": "buy",
+   "note": "Fits the niche exactly: 160 cm along the balcony wall. Two motors. Behind the chair only 68 cm are left up to the niche wall; a 60 cm deep top gives 78 cm."
+  },
+  {
+   "id": "mon1",
+   "name": "Dell 27\"",
+   "kind": "monitor",
+   "room": "cabinet",
+   "x": 5,
+   "y": 50,
+   "w": 61,
+   "d": 5,
+   "h": 36,
+   "rot": 270,
+   "z": 92,
+   "nolabel": 1
+  },
+  {
+   "id": "mon2",
+   "name": "Dell 27\"",
+   "kind": "monitor",
+   "room": "cabinet",
+   "x": 5,
+   "y": 111,
+   "w": 61,
+   "d": 5,
+   "h": 36,
+   "rot": 270,
+   "z": 92,
+   "nolabel": 1
+  },
+  {
+   "id": "mon3",
+   "name": "LG 30\" on top",
+   "kind": "monitor",
+   "room": "cabinet",
+   "x": 5,
+   "y": 80,
+   "w": 70,
+   "d": 5,
+   "h": 31,
+   "rot": 270,
+   "z": 131,
+   "st": "move",
+   "note": "Three screens in a row need about 190 cm and the niche is 160. So the LG goes on an upper arm."
+  },
+  {
+   "id": "chair",
+   "name": "Gamdias chair",
+   "kind": "gaming",
+   "room": "cabinet",
+   "x": 106,
+   "y": 80,
+   "w": 66,
+   "d": 64,
+   "h": 130,
+   "rot": 90,
+   "soft": 1,
+   "seats": 1
+  },
+  {
+   "id": "sofaB",
+   "name": "Sofa by the poster wall",
+   "kind": "sofa",
+   "room": "cabinet",
+   "x": 202,
+   "y": 351,
+   "w": 160,
+   "d": 85,
+   "h": 80,
+   "rot": 180,
+   "color": "#3d3936",
+   "seats": 2,
+   "st": "move",
+   "note": "Where the desk is now. Kept clear of the balcony door swing."
+  },
+  {
+   "id": "wshelves",
+   "name": "Wall shelves above the sofa",
+   "kind": "wallshelf",
+   "room": "cabinet",
+   "x": 202,
+   "y": 388,
+   "w": 150,
+   "d": 22,
+   "h": 30,
+   "rot": 180,
+   "z": 112,
+   "on": "S",
+   "st": "buy",
+   "note": "Two boards of 150×22 cm. Books, figures, decor."
+  },
+  {
+   "id": "poster1",
+   "name": "Poster",
+   "kind": "poster",
+   "room": "cabinet",
+   "x": 160,
+   "y": 392,
+   "w": 50,
+   "d": 3,
+   "h": 75,
+   "rot": 180,
+   "z": 158,
+   "on": "S",
+   "tex": "poster1",
+   "nolabel": 1
+  },
+  {
+   "id": "poster2",
+   "name": "Poster",
+   "kind": "poster",
+   "room": "cabinet",
+   "x": 245,
+   "y": 392,
+   "w": 50,
+   "d": 3,
+   "h": 75,
+   "rot": 180,
+   "z": 158,
+   "on": "S",
+   "tex": "poster2",
+   "nolabel": 1
+  },
+  {
+   "id": "krack",
+   "name": "Kitchen shelf: printers and books",
+   "kind": "rack",
+   "room": "cabinet",
+   "x": 282,
+   "y": 252,
+   "w": 85,
+   "d": 35,
+   "h": 150,
+   "rot": 90,
+   "color": "#6b3d2b",
+   "frame": "#17181a",
+   "tiers": 4,
+   "studio": 1,
+   "st": "move",
+   "note": "Your idea. Fix it to the wall: the 3D printer shakes it. Check the shelf depth and tier height against your Bambu model."
+  },
+  {
+   "id": "ward",
+   "name": "Closed wardrobe 100×45",
+   "kind": "wardrobe",
+   "room": "corridor",
+   "x": 176,
+   "y": 115,
+   "w": 100,
+   "d": 45,
+   "h": 210,
+   "rot": 270,
+   "color": "#efece4",
+   "st": "buy",
+   "note": "In the passage, by the niche wall. 1 m stays free. Snowboard and kite go inside, standing up."
+  },
+  {
+   "id": "dryer",
+   "name": "Wall dryer",
+   "kind": "walldry",
+   "room": "smallbalc",
+   "x": -18,
+   "y": 150,
+   "w": 100,
+   "d": 12,
+   "h": 60,
+   "rot": 90,
+   "z": 120,
+   "on": "E",
+   "st": "buy",
+   "note": "Folds flat. Fold it up when the sea wind is strong."
+  },
+  {
+   "id": "mirror",
+   "name": "Mirror by the entrance",
+   "kind": "mirror",
+   "room": "living",
+   "x": 728,
+   "y": 438,
+   "w": 60,
+   "d": 5,
+   "h": 168,
+   "rot": 0,
+   "flat": 1,
+   "z": 15,
+   "on": "N",
+   "st": "move",
+   "note": "Hung flat on the wall: frees the way to the hall."
+  },
+  {
+   "id": "cat",
+   "name": "Cat scratcher",
+   "kind": "cattree",
+   "room": "living",
+   "x": 336,
+   "y": 140,
+   "w": 34,
+   "d": 34,
+   "h": 62,
+   "rot": 270,
+   "nolabel": 1
+  },
+  {
+   "id": "rug",
+   "name": "Rug",
+   "kind": "rug",
+   "room": "living",
+   "x": 440,
+   "y": 225,
+   "w": 230,
+   "d": 160,
+   "h": 2,
+   "rot": 270,
+   "color": "#3b3b3d"
+  },
+  {
+   "id": "table",
+   "name": "Coffee table",
+   "kind": "roundtable",
+   "room": "living",
+   "x": 488,
+   "y": 172,
+   "w": 74,
+   "d": 74,
+   "h": 45,
+   "rot": 270,
+   "color": "#1d1e20"
+  },
+  {
+   "id": "surf",
+   "name": "Surfboard on the wall",
+   "kind": "board",
+   "room": "living",
+   "x": 320,
+   "y": 628,
+   "w": 240,
+   "d": 7,
+   "h": 57,
+   "rot": 270,
+   "horiz": 1,
+   "color": "#b5d6ae",
+   "z": 168,
+   "on": "W",
+   "st": "move",
+   "note": "Instead of a picture, on two soft brackets. 240 cm length is a guess."
+  },
+  {
+   "id": "wshelf",
+   "name": "Plant shelf",
+   "kind": "rack",
+   "room": "bigbalc",
+   "x": 634,
+   "y": -74,
+   "w": 120,
+   "d": 40,
+   "h": 180,
+   "rot": 90,
+   "color": "#a8683a",
+   "frame": "#9c5f33",
+   "tiers": 4,
+   "green": 1,
+   "dx": -4,
+   "dy": -3
+  },
+  {
+   "id": "gray",
+   "name": "Grey armchair",
+   "kind": "armchair",
+   "room": "living",
+   "x": 512,
+   "y": 62,
+   "w": 95,
+   "d": 92,
+   "h": 98,
+   "rot": 0,
+   "color": "#6f6b6b",
+   "seats": 1
+  },
+  {
+   "id": "green",
+   "name": "Folding armchair",
+   "kind": "armchair",
+   "room": "living",
+   "x": 361,
+   "y": 680,
+   "w": 80,
+   "d": 88,
+   "h": 84,
+   "rot": 270,
+   "color": "#4a5b34",
+   "seats": 1,
+   "st": "move",
+   "note": "Moved off the hall doorway, next to the kitchen wall."
+  }
+ ]
+}
