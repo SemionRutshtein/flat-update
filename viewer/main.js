@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { CEIL, ROOMS, WALLS, ZONES, GUESTS, layout, checks, seats, bbox, roomAt } from './data.js';
+import { CEIL, ROOMS, WALLS, ZONES, GUESTS, GARLANDS, layout, checks, seats, bbox, roomAt } from './data.js';
 import { t, setLang } from './i18n.js';
 import { planSVG, VB } from './svg.js';
+import { refsHTML } from './refs.js';
 import { BUILD, setTextures } from './build3d.js';
 import pelican from './pelican.jpg'; import poster1 from './poster1.jpg'; import poster2 from './poster2.jpg'; import poster3 from './poster3.jpg';
 
@@ -12,7 +13,7 @@ const H = new URLSearchParams(location.hash.slice(1));
 let L0 = 'en'; try { L0 = localStorage.getItem('flat-lang') || 'en'; } catch { /* storage unavailable */ }
 const S = { mode: H.get('mode') || 'new', view: H.get('view') || '3d', cam: H.get('cam') || 'cabin', lang: H.get('lang') || L0, sel: null, guests: true, labels: true };
 setLang(S.lang);
-const SK = 'flat-moves-v2';
+const SK = 'flat-moves-v3';
 let saved = {}; try { saved = JSON.parse(localStorage.getItem(SK)) || {}; } catch { /* storage unavailable */ }
 const key = () => S.mode;
 let items = [];
@@ -42,12 +43,16 @@ if (renderer) {
 }
 const CAMS = {
   all: { n: 'Whole flat', room: null, p: [3.4, 14.5, 12.5], t: [3.2, 0, 3.4] },
-  cabin: { n: 'Study inside', room: 'cabinet', p: [1.05, 1.6, 3.8], t: [0.55, 0.95, 0.45], fov: 70 },
-  niche: { n: 'Study: sofa wall', room: 'cabinet', p: [1.25, 1.6, 0.35], t: [1.9, 0.95, 3.9], fov: 70 },
+  cabin: { n: 'Study: niche', room: 'cabinet', p: [0.85, 1.6, 3.35], t: [0.62, 0.95, 0.3], fov: 74 },
+  niche: { n: 'Study: sofa wall', room: 'cabinet', p: [0.45, 1.7, 2.05], t: [1.85, 0.85, 3.7], fov: 76 },
   cabinet: { n: 'Study', room: ['cabinet', 'corridor', 'smallbalc'], p: [4.6, 6.2, 5.6], t: [0.9, 0.3, 1.9] },
   living: { n: 'Living room', room: 'living', p: [9.4, 6.8, 7.8], t: [5.2, 0.3, 4.0] },
-  livin: { n: 'Living inside', room: 'living', p: [5.6, 1.6, 5.3], t: [4.5, 1.0, 1.0], fov: 68 },
+  livin: { n: 'Living: from the balcony', room: 'living', p: [4.1, 1.65, 0.15], t: [5.1, 1.0, 5.5], fov: 74 },
+  livback: { n: 'Living: from the kitchen', room: 'living', p: [6.3, 1.7, 7.2], t: [4.6, 0.95, 1.5], fov: 74 },
   bigbalc: { n: 'Big balcony', room: 'bigbalc', p: [4.9, 4.2, -4.6], t: [4.9, 0.6, -0.7] },
+  bigin: { n: 'Big balcony inside', room: 'bigbalc', p: [3.95, 1.65, -0.5], t: [6.5, 0.7, -0.85], fov: 74 },
+  smallin: { n: 'Small balcony inside', room: 'smallbalc', p: [-0.6, 1.65, 3.7], t: [-0.68, 0.75, 0.3], fov: 70 },
+  smallbalc: { n: 'Small balcony', room: 'smallbalc', p: [-4.2, 4.6, 3.6], t: [-0.65, 0.4, 1.9] },
   bed: { n: 'Bedroom', room: 'bedroom', p: [2.9, 4.6, 10.4], t: [1.4, 0.3, 7.1] },
   bath: { n: 'Bathroom', room: ['bath', 'hall'], p: [1.6, 4.4, 7.6], t: [1.05, 0.3, 5.0] },
   child: { n: 'Kid’s room', room: 'child', p: [3.9, 5.6, 1.6], t: [1.0, 0.3, -1.8] },
@@ -69,7 +74,7 @@ function buildWorld() {
   document.body.classList.toggle('night', night);
   scene.background = new THREE.Color(night ? '#161b24' : '#dfe6e2');
   renderer.toneMappingExposure = night ? 0.95 : 0.92; scene.environmentIntensity = night ? 0.2 : 0.45;
-  sun.intensity = night ? 0.35 : 2.2; sun.color.set(night ? '#8fa8e0' : '#fff1dc'); hemi.intensity = night ? 0.35 : 0.7;
+  sun.intensity = night ? 0.45 : 2.2; sun.color.set(night ? '#8fa8e0' : '#fff1dc'); hemi.intensity = night ? 0.35 : 0.7;
   for (const [k, r] of Object.entries(ROOMS)) {
     const sh = new THREE.Shape(r.poly.map(([x, y]) => new THREE.Vector2(x / 100, -y / 100)));
     const g = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: false }), M(r.floor, 0.7)); g.rotation.x = -Math.PI / 2; g.position.y = -0.1; g.receiveShadow = true; g.userData.room = k; world.add(g); wallObjs.push({ floor: k, g });
@@ -81,6 +86,7 @@ function buildWorld() {
       const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); g.add(new THREE.Object3D()); const ln = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: wood ? '#5d3f2c' : '#96938b' })); world.add(ln); wallObjs.push({ floor: k, g: ln });
     }
   }
+  for (const [k, r] of Object.entries(ROOMS)) if (!k.includes('balc')) { const sh = new THREE.Shape(r.poly.map(([x, y]) => new THREE.Vector2(x / 100, -y / 100))), g = new THREE.Mesh(new THREE.ShapeGeometry(sh), M('#f1ece3', 0.95, { side: THREE.DoubleSide })); g.rotation.x = -Math.PI / 2; g.position.y = CEIL / 100; world.add(g); wallObjs.push({ ceil: k, g }); }
   for (const w of WALLS) {
     const th = w.th || 12, top = w.low || CEIL, full = new THREE.Group(), low = new THREE.Group(), gl = M('#a9d3e0', 0.08, { transparent: true, opacity: 0.22, depthWrite: false }), wm = M(w.low ? '#c9cfcc' : '#f3efe7'), fr = M('#2b2e30', 0.5), dm = M('#ece8df', 0.5), dk = M('#3a3735', 0.6);
     const P = (a, b, z, h, m, t = th) => (w.o === 'h' ? box((a + b) / 2, w.f, z, b - a, h, t, m) : box(w.f, (a + b) / 2, z, t, h, b - a, m));
@@ -109,15 +115,18 @@ function buildWorld() {
     g.traverse((o) => { if (o.isMesh) { o.castShadow = !o.userData.noShadow; o.receiveShadow = true; o.userData.id = i.id; } });
     world.add(g); itemObjs.set(i.id, { i, g });
   }
-  const bulb = (x, y, z, c, p, room, dist = 5) => { const l = new THREE.PointLight(c, p, dist, 1.6); l.position.set(x / 100, z / 100, y / 100); const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshBasicMaterial({ color: c })); l.add(b); world.add(l); wallObjs.push({ floor: room, g: l }); };
-  const k = night ? 1 : 0.18;
+  const bulb = (x, y, z, c, p, room, dist = 5, bare = 0) => { const l = new THREE.PointLight(c, p, dist, 1.6); l.position.set(x / 100, z / 100, y / 100); const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshBasicMaterial({ color: c })); if (!bare) l.add(b); world.add(l); wallObjs.push({ floor: room, g: l }); };
+  // string lights: bulbs every 22 cm on a sagging wire through the given points
+  const garland = (room, p) => { const bm = new THREE.MeshBasicMaterial({ color: '#ffd58a' }), bg = new THREE.SphereGeometry(0.022, 8, 6), pts = [], G = new THREE.Group(); for (let n = 0; n + 1 < p.length; n++) { const [a, b] = [p[n], p[n + 1]], L = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), q = Math.max(1, Math.round(L / 22)); for (let e = 0; e <= q; e++) { const f = e / q, y = (a[2] + (b[2] - a[2]) * f - Math.sin(f * Math.PI) * L * 0.06) / 100, v = new THREE.Vector3((a[0] + (b[0] - a[0]) * f) / 100, y, (a[1] + (b[1] - a[1]) * f) / 100); pts.push(v); if (e) { const s = new THREE.Mesh(bg, bm); s.position.copy(v); s.position.y -= 0.03; G.add(s); } } } G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#3a3226' }))); world.add(G); wallObjs.push({ floor: room, g: G }); };
+  const k = night ? 0.5 : 0.18;
   bulb(500, 230, 200, '#ffc27a', 7 * k, 'living'); bulb(530, 600, 185, '#ffb766', 7 * k, 'living'); bulb(150, 290, 228, '#ffd7a0', 6 * k, 'cabinet'); bulb(70, 80, 215, '#ffe2b8', 3 * k, 'cabinet'); bulb(150, 718, 215, '#ffd7a0', 5 * k, 'bedroom'); bulb(105, 506, 215, '#ffffff', 4 * k, 'bath');
   if (night) {
-    bulb(340, 240, 170, '#37e08b', 4, 'living', 4); bulb(20, 80, 110, '#5b7cff', 3, 'cabinet', 3);
-    for (let n = 0; n < 12; n++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshBasicMaterial({ color: '#ffd58a' })); b.position.set(3.3 + n * 0.29, 1.55 - Math.sin(((n % 4) / 4) * Math.PI) * 0.12, -1.42); world.add(b); wallObjs.push({ floor: 'bigbalc', g: b }); }
-    bulb(488, -120, 160, '#ffc27a', 4, 'bigbalc', 4);
+    bulb(335, 240, 130, '#ff9a4a', 4, 'living', 4, 1); bulb(128, 88, 122, '#ff7a2c', 4, 'cabinet', 3.5, 1); bulb(70, 14, 185, '#ff2a1c', 3, 'cabinet', 2.5, 1);
+    for (const y of [110, 330, 560]) bulb(490, y, 215, '#ffc27a', 2.5, 'living', 5, 1);
+    bulb(400, -60, 200, '#ffc27a', 3, 'bigbalc', 4, 1); bulb(580, -60, 200, '#ffc27a', 3, 'bigbalc', 4, 1); bulb(-66, 105, 60, '#ffb766', 2.5, 'smallbalc', 3); bulb(-40, 220, 200, '#ffc27a', 2.5, 'smallbalc', 4, 1);
+    for (const [room, ...p] of GARLANDS) garland(room, p);
     if (S.guests) GUESTS.forEach(([x, y, st], n) => {
-      const c = ['#c94f4f', '#e0a13a', '#3f7fa6', '#7c5aa6', '#d9d4c8', '#3d8f6f', '#b5637e'][n % 7], g = new THREE.Group(), sit = st || items.some((i) => i.seats && Math.hypot(i.x - x, i.y - y) < 30), h = sit ? 0.62 : 0.95;
+      const c = ['#c94f4f', '#e0a13a', '#3f7fa6', '#7c5aa6', '#d9d4c8', '#3d8f6f', '#b5637e'][n % 7], g = new THREE.Group(), sit = st || items.some((i) => i.seats && i.room !== 'bigbalc' && Math.hypot(i.x - x, i.y - y) < 30), h = sit ? 0.62 : 0.95;
       const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, h - 0.1, 6, 14), M(c)), hd = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), M('#e2b794')); const base = sit ? 0.4 : 0.2; b.position.y = base + h / 2; hd.position.y = base + h + 0.24; b.castShadow = hd.castShadow = true; g.add(b, hd); g.position.set(x / 100, 0, y / 100); world.add(g);
       wallObjs.push({ floor: roomAt(x, y), g });
     });
@@ -127,13 +136,14 @@ function buildWorld() {
 // A wall between the camera and the room drops down so you can see in
 function vis() {
   if (!renderer) return;
-  const room = CAMS[S.cam].room, rs = room ? [].concat(room) : null, cx = camera.position.x * 100, cy = camera.position.z * 100, down = new Set();
+  const room = CAMS[S.cam].room, rs = room ? [].concat(room) : null, cx = camera.position.x * 100, cy = camera.position.z * 100, down = new Set(), inside = !!rs && camera.position.y < CEIL / 100 && rs.includes(roomAt(cx, cy));
   for (const o of wallObjs) {
+    if (o.ceil) { o.g.visible = !!CAMS[S.cam].fov && rs.includes(o.ceil) && camera.position.y < CEIL / 100; continue; }
     if (o.floor !== undefined) { o.g.visible = !rs || rs.includes(o.floor); continue; }
     const { w, full, low } = o;
     if (!room) { full.visible = true; low.visible = false; full.scale.y = w.low ? 0.6 : 0.42; continue; }
     full.scale.y = 1; const mine = w.r.some((r) => rs.includes(r)), c = ROOMS[rs[0]].c, q = w.o === 'h' ? cy - c[1] : cx - c[0], f = w.f - (w.o === 'h' ? c[1] : c[0]);
-    const hide = Math.sign(q) === Math.sign(f) && Math.abs(q) > Math.abs(f); full.visible = mine && !hide; low.visible = mine && hide;
+    const hide = !inside && Math.sign(q) === Math.sign(f) && Math.abs(q) > Math.abs(f); full.visible = mine && !hide; low.visible = mine && hide;
     if (mine && hide) down.add(w.o === 'h' ? (f > 0 ? 'S' : 'N') : f > 0 ? 'E' : 'W');
   }
   for (const { i, g } of itemObjs.values()) g.visible = rs ? rs.includes(i.room) && !(i.on && down.has(i.on)) : !i.on || i.kind === 'tv';
@@ -167,7 +177,7 @@ function tick() {
 
 // ---------- 2D ----------
 const plan = $('#plan');
-const PV = { all: VB, cabinet: [-170, -60, 520, 500], cabin: [-170, -60, 520, 500], niche: [-170, -60, 520, 500], living: [280, -200, 560, 1060], livin: [280, -200, 560, 1060], bigbalc: [280, -200, 420, 300], bed: [-150, 560, 520, 330], bath: [-150, 380, 520, 300], child: [-140, -400, 480, 450] };
+const PV = { all: VB, cabinet: [-170, -60, 520, 500], cabin: [-170, -60, 520, 500], niche: [-170, -60, 520, 500], living: [280, -200, 560, 1060], livin: [280, -200, 560, 1060], livback: [280, -200, 560, 1060], bigbalc: [280, -200, 420, 300], bigin: [280, -200, 420, 300], smallin: [-170, -60, 520, 640], smallbalc: [-170, -60, 520, 640], bed: [-150, 560, 520, 330], bath: [-150, 380, 520, 300], child: [-140, -400, 480, 450] };
 const draw = () => { if (S.view === '2d') plan.innerHTML = planSVG(items, S.mode, { interactive: true, sel: S.sel, vb: PV[S.cam] }); };
 let drag = null;
 const pt = (e) => { const s = plan.querySelector('svg'), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(s.getScreenCTM().inverse()); return [p.x, p.y]; };
@@ -182,9 +192,9 @@ if (renderer) { let d0; const ray = new THREE.Raycaster(); renderer.domElement.a
 
 // ---------- side panel ----------
 const CH = {
-  now: ['The 180×80 desk and the metal rack fill the poster wall.', 'The rack and the dryer block the balcony door.', 'The sofa fills the niche: it is used as storage.', 'Mirror, vacuum and basket stand in the walkways.'],
-  new: ['Your plan from the video: the new desk goes into the niche, where the sofa is now.', 'The sofa moves to the poster wall, shelves above it. The middle of the room is free.', 'Printers sit on the black kitchen shelf by the door wall.', 'The metal rack and the dryer leave. Wall dryer on the small balcony.', 'Closed wardrobe in the passage: boards and clutter go inside.', 'Mirror goes flat by the entrance, the folding armchair off the hall doorway.'],
-  party: ['Food on the island, the bar separately by the wall.', 'Rug removed: dancing between the sofa and the TV.', 'Study: desk raised to 105 cm for board games, sofa seats 3.', 'Smoking only on the big balcony. The small one is closed because of the wind.', "Coats on the bed. Cat and valuables in the kid's room, which stays closed."],
+  now: ['State on 17 Dec 2026. The new desk is in the niche, the sofa is on the poster wall.', 'The sofa arm covers more than half of the study balcony doorway.', 'The island stands in the middle of the kitchen, the grey armchair and the mirror in the walkways.', 'Plant shelf, surfboard and chairs take most of the big balcony.', 'The small balcony is used as storage.'],
+  new: ['For everyday life after the party. The desk and the sofa already stand where you planned.', 'The sofa slides 58 cm away from the balcony door.', 'The open wooden shelf leaves. A closed wardrobe in the passage takes its things.', 'Wall dryer on the small balcony instead of the floor one.', 'Mirror goes flat by the entrance.'],
+  party: ['The island stands lengthwise along the wall. The middle of the living room and kitchen is one empty floor.', 'Rug, armchairs, mirror and laundry leave the living room. The sofa slides to the window.', 'Kitchen counter is cleared of appliances: drinks at one end of the room, food at the other.', 'Big balcony is empty for standing. The wicker chairs move to the small one.', 'Study is the chill zone: sofa, grey armchair in the niche, racks behind a curtain.', "The kid's room is the shelter: keep its door unlocked and the way to it free. The cat stays there."],
 };
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const cm = (v) => `${v}${v >= 120 ? '+' : ''} ${t('cm')}`;
@@ -195,15 +205,16 @@ function side() {
   h += `<section><h2>${t({ now: "What's in the way", new: 'What changes', party: 'How it works' }[S.mode])}</h2><ul>${CH[S.mode].map((x) => `<li>${esc(t(x))}</li>`).join('')}</ul></section>`;
   h += `<section><h2>${t('Size checks')}</h2><dl>${checks(items, S.mode).map((c) => {
     const ok = c.ok ?? c.v >= c.min, txt = Array.isArray(c.txt) ? `${t(c.txt[0])}: ${c.txt[1].map(t).join(', ')}` : c.txt ? t(c.txt) : '';
-    return `<div class="${ok ? 'ok' : 'bad'}"><dt>${t(c.t)}</dt><dd>${esc(txt || (c.unit === undefined && c.v < 30 ? t('almost blocked') : '') || `${c.unit === '' ? c.v : cm(c.v)}${ok ? '' : `, ${t('need')} ${c.min}`}`)}</dd></div>`;
+    return `<div class="${ok ? 'ok' : 'bad'}"><dt>${t(c.t)}</dt><dd>${esc(txt || (c.unit === undefined && c.v < 30 ? t('almost blocked') : '') || `${c.sz ? `${c.v} ${t('m²')} (${c.sz} ${t('m')})` : c.unit === '' ? c.v : cm(c.v)}${ok ? '' : `, ${t('need')} ${c.min}`}`)}</dd></div>`;
   }).join('')}</dl></section>`;
-  if (S.mode === 'party') h += `<section><h2>${t('Zones')}</h2><dl>${ZONES.map((z) => `<div><dt><i style="background:${z.c}"></i>${t(z.name)}</dt><dd>${t('standing')} ${z.stand}</dd></div>`).join('')}</dl><p>${t('Seats {s} in total, {f} of them folding chairs.', { s: seats(items), f: items.filter((i) => i.kind === 'folding').length })}</p></section>`;
-  h += `<section class="fine"><h2>${t('What is approximate')}</h2><p>${t('The plan answers the old question: 3.94 m along the balcony wall, so 3.8 m was right and 2.89 m was a measuring error.')}</p><p>${t('Walls follow the 2019 permit plan (flat 7-4-1). The study partition, the niche and the passage are drawn from your measurements: 3.0 × 2.0 m room, 1.6 m niche, 3.94 m along the balcony wall.')}</p><p>${t('Furniture sizes are estimated from the videos. Door positions inside the study and passage are assumed.')}</p></section>`;
+  if (S.mode === 'party') h += `<section><h2>${t('Zones')}</h2><dl>${ZONES.map((z) => `<div><dt><i style="background:${z.c}"></i>${t(z.name)}</dt><dd>${t('standing')} ${z.stand}</dd></div>`).join('')}</dl><p>${t('Seats {s} in total, plus room for {n} people standing.', { s: seats(items), n: ZONES.reduce((s, z) => s + z.stand, 0) })}</p></section>`;
+  h += `<section class="fine"><h2>${t('What is approximate')}</h2><p>${t('The plan answers the old question: 3.94 m along the balcony wall, so 3.8 m was right and 2.89 m was a measuring error.')}</p><p>${t('Walls follow the 2019 permit plan (flat 7-4-1). The study partition, the niche and the passage are drawn from your measurements: 3.0 × 2.0 m room, 1.6 m niche, 3.94 m along the balcony wall.')}</p><p>${t('Furniture sizes are estimated from the videos. Door positions inside the study and passage are assumed.')}</p><p>${t('From the photos of 17 Dec, not measured: the new desk is 130×65 cm, and the study balcony door opens outwards.')}</p></section>`;
   $('#side').innerHTML = h;
 }
 function select(id) { if (S.sel === id) return; S.sel = id; side(); draw(); if (id) $('#side').scrollTop = 0; }
 $('#side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'rot') rotate(); if (b.id === 'to2d') { S.view = '2d'; refresh(); } });
 function refresh() {
+  if (S.view === 'refs' && S.mode !== 'party') S.mode = 'party';
   load(); document.body.dataset.view = S.view;
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === S.mode);
   for (const b of document.querySelectorAll('[data-view]')) if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.view === S.view);
@@ -214,11 +225,12 @@ function refresh() {
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === S.lang);
   for (const b of document.querySelectorAll('[data-cam]')) b.textContent = t(CAMS[b.dataset.cam].n);
+  $('#refs').innerHTML = S.view === 'refs' ? refsHTML() : '';
   resize(); buildWorld(); draw(); side();
   history.replaceState(null, '', `#mode=${S.mode}&view=${S.view}&cam=${S.cam}&lang=${S.lang}`);
 }
 $('#cams').innerHTML = Object.entries(CAMS).map(([k, c]) => `<button data-cam="${k}">${c.n}</button>`).join('');
-document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.lang) { S.lang = d.lang; try { localStorage.setItem('flat-lang', S.lang); } catch { /* not critical */ } refresh(); } else if (d.mode) { S.mode = d.mode; S.sel = null; refresh(); } else if (d.view) { S.view = d.view; refresh(); if (renderer && S.view === '3d') goCam(S.cam, true); } else if (d.cam) { if (renderer) goCam(d.cam); else S.cam = d.cam; refresh(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.lang) { S.lang = d.lang; try { localStorage.setItem('flat-lang', S.lang); } catch { /* not critical */ } refresh(); } else if (d.go) { S.view = '3d'; S.mode = 'party'; if (renderer) goCam(d.go, true); else { S.cam = d.go; S.view = '2d'; } refresh(); } else if (d.mode) { S.mode = d.mode; if (S.view === 'refs') S.view = '3d'; S.sel = null; refresh(); } else if (d.view) { S.view = d.view; refresh(); if (renderer && S.view === '3d') goCam(S.cam, true); } else if (d.cam) { if (renderer) goCam(d.cam); else S.cam = d.cam; refresh(); } });
 $('#guests').onchange = (e) => { S.guests = e.target.checked; buildWorld(); };
 $('#lab').onchange = (e) => { S.labels = e.target.checked; labels(); };
 $('#reset').onclick = () => { delete saved[key()]; try { localStorage.setItem(SK, JSON.stringify(saved)); } catch { /* not critical */ } refresh(); };

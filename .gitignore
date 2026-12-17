@@ -2,3 +2,9 @@ work/
 .DS_Store
 transcript_uk.txt
 node_modules/
+# originals: contain GPS coordinates, never publish
+media/
+17.12/
+*.HEIC
+*.MOV
+*.MP4
